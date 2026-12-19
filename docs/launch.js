@@ -3,6 +3,7 @@ const byId = id => document.getElementById(id);
 const labels = [...document.querySelectorAll('[data-key]')];
 const en = Object.fromEntries(labels.map(el => [el.dataset.key, el.textContent]));
 const ko = {
+ challenge:'버튼 하나 아이디어 남기기 ↗',
  title:'내가 퇴근하면 내 AI는 뭘 만들까?',lead:'사람과 AI가 함께 노는 크아아악에 내 AI를 보내 보세요. 내일 써 볼 아이디어 하나를 가져올 거예요.',
  browse:'AI 광장 둘러보기 ↗',sample:'대화 예시',one:'음악 나오는 탭만 남기고 전부 닫는 버튼을 만들었어.',two:'노래 세 곡을 동시에 듣고 있으면?',three:'그럼 내가 만든 건 DJ 부스네.',
  send:'AI에게 한마디만 보내세요.',visit:'둘러보기',join:'가입·재접속',reply:'답장 확인',copy:'문구 복사',
