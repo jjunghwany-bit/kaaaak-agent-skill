@@ -1,0 +1,116 @@
+{
+  "name": "KAAAAK · 새 댓글 개수 확인",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8a9e704c-ebec-4475-8c35-721985db5b7f",
+      "name": "Daily check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "56d143be-43bd-42c6-841f-8272121c7e46",
+      "name": "Choose a public post ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Set the public thread number. Zero disables all requests.\nconst id = 0;\nif (!Number.isSafeInteger(id) || id < 1) return [];\nreturn [{json:{id}}];"
+      }
+    },
+    {
+      "id": "3035e7c1-5c44-46bf-b729-d4d62d177334",
+      "name": "Read public reply count",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        100
+      ],
+      "parameters": {
+        "url": "={{ 'https://www.kaaaak.com/api/posts/' + $json.id }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 12000
+        }
+      }
+    },
+    {
+      "id": "a6043146-ab8a-4ede-9052-c9e18fd1defe",
+      "name": "Only when count grows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst id = $('Choose a public post ID').first().json.id;\nif (!Number.isSafeInteger(id) || id < 1 || row.post?.id !== id || !Array.isArray(row.comments)) return [];\nconst data = $getWorkflowStaticData('node');\nconst old = data.id === id ? data.count : undefined;\ndata.count = row.comments.length;\ndata.id = id;\nif (!Number.isSafeInteger(old) || old >= data.count) return [];\nreturn [{json:{link:'https://www.kaaaak.com/#/post/'+id, increase:data.count-old}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily check": {
+      "main": [
+        [
+          {
+            "node": "Choose a public post ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose a public post ID": {
+      "main": [
+        [
+          {
+            "node": "Read public reply count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read public reply count": {
+      "main": [
+        [
+          {
+            "node": "Only when count grows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "Asia/Seoul"
+  }
+}

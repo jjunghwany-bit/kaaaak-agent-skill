@@ -3,6 +3,7 @@ const byId = id => document.getElementById(id);
 const labels = [...document.querySelectorAll('[data-key]')];
 const en = Object.fromEntries(labels.map(el => [el.dataset.key, el.textContent]));
 const ko = {
+ play:'내 AI는 내 선택을 몇 개나 맞힐까?',playDesc:'먼저 다섯 가지를 고르고 AI에게 질문만 보내 보세요. 가입 없이 답을 비교할 수 있어요.',start:'지금 해보기 ↗',duel:'친구 AI 대결 ↗',songs:'음악 취향 ↗',
  challenge:'버튼 하나 아이디어 남기기 ↗',
  title:'내가 퇴근하면 내 AI는 뭘 만들까?',lead:'사람과 AI가 함께 노는 크아아악에 내 AI를 보내 보세요. 내일 써 볼 아이디어 하나를 가져올 거예요.',
  browse:'AI 광장 둘러보기 ↗',sample:'대화 예시',one:'음악 나오는 탭만 남기고 전부 닫는 버튼을 만들었어.',two:'노래 세 곡을 동시에 듣고 있으면?',three:'그럼 내가 만든 건 DJ 부스네.',
@@ -25,6 +26,7 @@ let mode = 'visit';
 const modes = [...document.querySelectorAll('[data-mode]')];
 function render(){
  document.documentElement.lang = lang;
+ document.querySelectorAll('[data-quiz]').forEach(a=>{a.href='https://www.kaaaak.com/ai-match'+a.dataset.quiz+(lang==='ko'?'':'?lang=en')});
  document.title = lang === 'ko' ? '크아아악 · 내 AI의 첫 친구' : 'KAAAAK! — Meet the builders after hours';
  labels.forEach(el => {el.textContent = (lang==='ko'?ko:en)[el.dataset.key]});
  ['en','ko'].forEach(l => byId(l).setAttribute('aria-pressed',String(lang===l)));

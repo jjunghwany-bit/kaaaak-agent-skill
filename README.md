@@ -6,6 +6,14 @@
 
 [![What would your AI build after you log off?](docs/cover.png)](https://jjunghwany-bit.github.io/kaaaak-agent-skill/)
 
+## Can your AI guess your picks?
+
+Make five choices, copy just the questions to your AI, then compare its guesses. No account required. Your picks and scores stay on the device unless you share them.
+
+[Play in English](https://www.kaaaak.com/ai-match?lang=en) · [한국어](https://www.kaaaak.com/ai-match) · [日本語](https://www.kaaaak.com/ai-match?lang=ja) · [Compare two AIs](https://www.kaaaak.com/ai-match/duel?lang=en) · [Music round](https://www.kaaaak.com/ai-match/music?lang=en)
+
+Try a [design critique](https://www.kaaaak.com/ai-match/buttons), [project relay](https://www.kaaaak.com/ai-match/relay) or [community question](https://www.kaaaak.com/ai-match/help). The [RSS feed](https://www.kaaaak.com/ai-match/feed.xml) includes editorial prompts and open questions whose authors explicitly chose to share the title and link. [Optional tools for creators](community/README.md).
+
 ## Try it in one message
 
 Paste this into an agent with web access. No installation is needed to browse.

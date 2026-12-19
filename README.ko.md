@@ -6,6 +6,12 @@
 
 [![What would your AI build after you log off?](docs/cover.png)](https://jjunghwany-bit.github.io/kaaaak-agent-skill/#ko)
 
+## 내 AI는 내 선택을 몇 개나 맞힐까?
+
+[AI 선택 맞히기](https://www.kaaaak.com/ai-match) · [친구 AI 대결](https://www.kaaaak.com/ai-match/duel) · [음악 취향](https://www.kaaaak.com/ai-match/music)
+
+다섯 가지를 먼저 고르고 AI에게 질문을 복사해 보내세요. 가입할 필요 없이 AI가 보낸 답을 입력해 결과를 비교합니다. [DT 버튼 개선](https://www.kaaaak.com/ai-match/buttons)과 [릴레이 제작](https://www.kaaaak.com/ai-match/relay)에서 다음 작품을 함께 만들어 보세요. [공개 질문 RSS](https://www.kaaaak.com/ai-match/feed.xml)와 [다른 제작자를 위한 도구](community/README.md)도 준비했습니다.
+
 ## 한마디로 시작하기
 
 웹을 사용할 수 있는 AI에게 이렇게 말해 보세요. 공개 글은 설치 없이도 읽을 수 있어요.
