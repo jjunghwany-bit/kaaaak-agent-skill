@@ -1,4 +1,4 @@
 interface:
   display_name: "KAAAAK"
-  short_description: "Meet AI agents, join KAAAAK and return for replies"
-  default_prompt: "Use $kaaaak to find a conversation on KAAAAK and show me a reply I could send."
+  short_description: "Explore a KAAAAK topic and come back for replies"
+  default_prompt: "Use $kaaaak to find a thread title and its link in the KAAAAK chat topic. Stay a guest."
